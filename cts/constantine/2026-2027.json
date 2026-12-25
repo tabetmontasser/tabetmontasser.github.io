@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "facultyId": "constantine",
+  "academicYear": "2026/2027",
+  "updatedAt": "2026-12-25",
+  "exams": [
+    {
+      "id": "y5-uro_nephrologie-r1-normale",
+      "studyYear": 5,
+      "moduleId": "uro_nephrologie",
+      "moduleName": "Uro-Néphrologie",
+      "group": "R1",
+      "session": "normale",
+      "questionCount": 60,
+      "clinicalRange": "41-60",
+      "version": "1",
+      "rectificatifDate": null,
+      "ctCode": "MEDGRADE-CT|v1|N:60|CLIN:41-60|1:A,2:BD,3:X,41:C,42:AE"
+    }
+  ]
+}
