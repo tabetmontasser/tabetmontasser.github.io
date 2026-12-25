@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "faculties": [
+    {
+      "id": "constantine",
+      "name": "Constantine",
+      "academicYears": [
+        {
+          "label": "2026/2027",
+          "file": "cts/constantine/2026-2027.json"
+        }
+      ]
+    }
+  ]
+}
