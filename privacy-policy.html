@@ -64,6 +64,13 @@
       font-size: 0.9em;
     }
     .meta { color: #6b7280; font-size: 0.9rem; margin: 0 0 18px; }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.88rem;
+      color: #6b7280;
+    }
     .hidden { display: none; }
   </style>
 </head>
@@ -79,9 +86,9 @@
   <!-- ENGLISH VERSION (DEFAULT VISIBLE FOR PLAY STORE REVIEWERS) -->
   <main id="content-en" lang="en">
     <h1>Privacy Policy — MedGrade</h1>
-    <p class="meta">Effective Date: December 30, 2026 · Developer: Montasser Tabet</p>
+    <p class="meta">Effective Date: December 30, 2026</p>
 
-    <p>This Privacy Policy explains how <strong>MedGrade</strong> ("the App"), developed and published by <strong>Montasser Tabet</strong>, handles information when you use our medical school grade calculator, Cursus forecasting tools, and Answer Key (Corrigé Type) scanner.</p>
+    <p>This Privacy Policy explains how <strong>MedGrade</strong> ("the App") handles information when you use our medical school grade calculator, Cursus forecasting tools, and Answer Key (Corrigé Type) scanner.</p>
 
     <h2>1. Data Stored Locally on Your Device</h2>
     <p>MedGrade does not require user accounts or login. All academic information you enter—including your selected faculty profile, grades, module statuses, retake scores, Answer Key drafts, exported PDF/Excel reports, and app preferences—is stored locally on your device.</p>
@@ -129,15 +136,19 @@
     <p>We may update this Privacy Policy as MedGrade evolves. Any changes will be posted on this page with an updated effective date.</p>
 
     <h2>10. Contact Us</h2>
-    <p>For any privacy questions or data deletion requests, contact the developer (<strong>Montasser Tabet</strong>) at: <a href="mailto:medgrade.support@gmail.com">medgrade.support@gmail.com</a></p>
+    <p>For any privacy questions or data deletion requests, contact us at: <a href="mailto:medgrade.support@gmail.com">medgrade.support@gmail.com</a></p>
+
+    <footer>
+      © 2026 MedGrade · Developed by Montasser Tabet
+    </footer>
   </main>
 
   <!-- FRENCH VERSION -->
   <main id="content-fr" lang="fr" class="hidden">
     <h1>Politique de confidentialité — MedGrade</h1>
-    <p class="meta">Date d'entrée en vigueur : 30 décembre 2026 · Développeur : Montasser Tabet</p>
+    <p class="meta">Date d'entrée en vigueur : 30 décembre 2026</p>
 
-    <p>La présente Politique de confidentialité explique comment <strong>MedGrade</strong> (« l'Application »), développée et publiée par <strong>Montasser Tabet</strong>, traite les informations lorsque vous utilisez notre calculateur de moyennes de médecine, nos outils de prévision du Cursus et notre scanner de Corrigés Types.</p>
+    <p>La présente Politique de confidentialité explique comment <strong>MedGrade</strong> (« l'Application ») traite les informations lorsque vous utilisez notre calculateur de moyennes de médecine, nos outils de prévision du Cursus et notre scanner de Corrigés Types.</p>
 
     <h2>1. Données stockées localement sur votre appareil</h2>
     <p>MedGrade ne nécessite ni compte utilisateur ni connexion. Toutes vos données académiques — y compris votre faculté sélectionnée, vos notes, statuts de modules, rattrapages, brouillons de Corrigé Type, exports PDF/Excel et préférences — sont stockées exclusivement en local sur votre appareil.</p>
@@ -185,17 +196,15 @@
     <p>Cette Politique de confidentialité peut être mise à jour lors de l'ajout de nouvelles fonctionnalités. Toute modification sera publiée sur cette page avec une nouvelle date d'entrée en vigueur.</p>
 
     <h2>10. Contact</h2>
-    <p>Pour toute question relative à la confidentialité ou demande de suppression de données, contactez le développeur (<strong>Montasser Tabet</strong>) à l'adresse : <a href="mailto:medgrade.support@gmail.com">medgrade.support@gmail.com</a></p>
+    <p>Pour toute question relative à la confidentialité ou demande de suppression de données, contactez-nous à l'adresse : <a href="mailto:medgrade.support@gmail.com">medgrade.support@gmail.com</a></p>
+
+    <footer>
+      © 2026 MedGrade · Développé par Montasser Tabet
+    </footer>
   </main>
 
   <script>
     function setLang(lang) {
       document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
       document.getElementById('content-fr').classList.toggle('hidden', lang !== 'fr');
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
-      document.documentElement.lang = lang;
-    }
-  </script>
-</body>
-</html>
+      document.getElementById('btn-en').classList.toggle
