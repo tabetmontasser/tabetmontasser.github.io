@@ -5,40 +5,197 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — MedGrade</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1f2937; }
-    h1, h2 { color: #111827; }
-    h2 { margin-top: 28px; font-size: 1.15rem; }
-    a { color: #2563eb; }
-    .meta { color: #6b7280; font-size: 0.92rem; }
+    :root { color-scheme: light; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+      line-height: 1.65;
+      color: #1f2937;
+      background: #ffffff;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      background: #f3f4f6;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #4b5563;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: #0d47a1;
+      color: #ffffff;
+    }
+    h1 { font-size: 1.6rem; color: #111827; margin: 0 0 6px; }
+    h2 { margin-top: 28px; margin-bottom: 8px; font-size: 1.12rem; color: #111827; }
+    p, li { font-size: 0.96rem; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    a { color: #1d4ed8; }
+    code {
+      background: #f3f4f6;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .meta { color: #6b7280; font-size: 0.9rem; margin: 0 0 18px; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy for MedGrade</h1>
-  <p class="meta">Effective Date: December 25, 2026</p>
+  <div class="topbar">
+    <div class="brand">MedGrade</div>
+    <div class="lang-switch" role="group" aria-label="Language selector">
+      <button id="btn-en" class="active" type="button" onclick="setLang('en')">English</button>
+      <button id="btn-fr" type="button" onclick="setLang('fr')">Français</button>
+    </div>
+  </div>
 
-  <p>MedGrade ("the App") is an independent medical school grade calculator and official exam answer key (Corrigé Type / CT) tool. This Privacy Policy explains how information is handled when you use the App.</p>
+  <!-- ENGLISH VERSION (DEFAULT VISIBLE FOR PLAY STORE REVIEWERS) -->
+  <main id="content-en" lang="en">
+    <h1>Privacy Policy — MedGrade</h1>
+    <p class="meta">Effective Date: December 30, 2026 · Developer: Montasser Tabet</p>
 
-  <h2>1. Data Stored Locally on Your Device</h2>
-  <p>All academic data you enter—including grades, module statuses, retake scores, CT calculator answers, and settings—is stored locally on your device. MedGrade does not require an account, does not collect your name or student ID, and does not upload your personal grades to any developer server.</p>
-  <p>If you choose to export or import a backup file, that file is created and stored strictly under your control on your device.</p>
+    <p>This Privacy Policy explains how <strong>MedGrade</strong> ("the App"), developed and published by <strong>Montasser Tabet</strong>, handles information when you use our medical school grade calculator, Cursus forecasting tools, and Answer Key (Corrigé Type) scanner.</p>
 
-  <h2>2. Online Official CT Catalog</h2>
-  <p>When you browse or refresh the Official CT Library, the App sends a read-only request to fetch public exam answer-key catalog files hosted on GitHub Pages (<code>tabetmontasser.github.io</code>). No personal or academic data from your device is sent with these requests. Standard technical connection logs (such as IP address) may be processed by GitHub in accordance with the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</p>
+    <h2>1. Data Stored Locally on Your Device</h2>
+    <p>MedGrade does not require user accounts or login. All academic information you enter—including your selected faculty profile, grades, module statuses, retake scores, Answer Key drafts, exported PDF/Excel reports, and app preferences—is stored locally on your device.</p>
+    <p>If you export or import a backup file, that file is created and saved strictly on your device under your control. The developer does not have access to your grades or local backup files.</p>
 
-  <h2>3. Advertising (Google AdMob)</h2>
-  <p>MedGrade integrates Google AdMob to display advertisements. When ads are enabled, Google and its advertising partners may automatically collect and process certain device and usage information—such as the Android Advertising ID, IP address (for approximate location), app interaction data, and crash or performance diagnostics—to serve, measure, and prevent fraud on advertisements.</p>
-  <p>You can manage or opt out of personalized advertising at any time through your Android device settings (<strong>Settings → Google → Ads</strong>). For more details, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.</p>
+    <h2>2. Camera, Photos, and Optional AI Answer Key Scanning</h2>
+    <p>MedGrade offers both offline and optional cloud-assisted scanning for exam answer sheets and official Answer Keys (Corrigé Type):</p>
+    <ul>
+      <li><strong>Offline Scanning:</strong> Standard OMR and tabular Answer Key parsing runs entirely on your device without uploading images.</li>
+      <li><strong>Optional Cloud AI Vision Fallback:</strong> Only when you explicitly choose to scan or parse an image using the AI-assisted scanner does the App transmit that image over HTTPS/TLS via our Cloudflare Worker endpoint to the Google Gemini API solely to extract question answers and structure. Images are processed ephemerally to return the extracted result and are not stored on developer servers.</li>
+    </ul>
+    <p>Camera and photo library permissions are requested strictly when you initiate a scan or import an image.</p>
 
-  <h2>4. Data Sharing &amp; Deletion</h2>
-  <p>Because your grades and CT drafts are stored only on your device, you can delete all App data at any time by clearing the App's storage in Android settings or uninstalling MedGrade.</p>
+    <h2>3. Online Official Answer Key Catalog</h2>
+    <p>When you browse or refresh the Official Answer Key (CT) Library, the App sends a read-only HTTPS request to fetch public exam catalog files hosted on GitHub Pages. No personal information or academic grades from your device are included in these requests. Standard connection logs (such as IP address) may be processed by GitHub under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</p>
 
-  <h2>5. Children's Privacy</h2>
-  <p>MedGrade is intended for university-level medical students and is not directed to children under the age of 13. We do not knowingly collect personal information from children.</p>
+    <h2>4. Advertising, Consent Management &amp; Time Sync (Google Services)</h2>
+    <p>MedGrade uses <strong>Google Mobile Ads (AdMob)</strong> and the <strong>Google User Messaging Platform (UMP)</strong> SDK to display ads (including optional rewarded ads) and manage user consent preferences where required by law. When ads are active, Google and its advertising partners may automatically collect and share the following data over encrypted TLS connections for advertising, analytics, and fraud prevention:</p>
+    <ul>
+      <li><strong>Approximate location</strong> (derived from device IP address);</li>
+      <li><strong>App interactions</strong> (such as app launches, taps, and ad views);</li>
+      <li><strong>Diagnostics</strong> (crash logs, launch time, hang rate, and SDK performance data);</li>
+      <li><strong>Device or other identifiers</strong> (Android Advertising ID and App Set ID).</li>
+    </ul>
+    <p>MedGrade also uses <strong>Google Play Services TrustedTime</strong> to verify accurate network time for temporary rewarded unlock timers. This service communicates over HTTPS and does not store your personal academic data.</p>
+    <p>You can review or update your ad consent choices where applicable, or reset/opt out of personalized advertising at any time in your Android settings (<strong>Settings → Google → Ads</strong>). For details, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.</p>
 
-  <h2>6. Changes to This Policy</h2>
-  <p>This Privacy Policy may be updated as new features are added to MedGrade. Any updates will be posted on this page with a revised effective date.</p>
+    <h2>5. Voluntary Feedback &amp; Bug Reports</h2>
+    <p>If you choose to tap "Send Feedback / Report a Bug" in Settings, the App opens an optional Google Form pre-filled with basic technical diagnostics (App version, Android version/API level, device model, and study year). Submitting the form—including any optional email, Telegram handle, description, or screenshot—is completely voluntary and subject to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Feedback is used solely to diagnose bugs and improve MedGrade.</p>
 
-  <h2>7. Contact</h2>
-  <p>If you have any questions about this Privacy Policy, contact the developer at: <a href="mailto:,medgrade.support@gmail.com">YOUR_SUPPORT_EMAIL@gmail.com</a></p>
+    <h2>6. Data Security</h2>
+    <p>All data transmitted off your device (for ads, consent checks, time sync, catalog downloads, optional AI scanning, and optional feedback) is encrypted in transit using HTTPS / Transport Layer Security (TLS). Academic data remains on your device within Android's private app storage.</p>
+
+    <h2>7. Data Retention &amp; Deletion</h2>
+    <ul>
+      <li><strong>Local App Data:</strong> Retained on your device until you reset the App in Settings, clear the App's storage in Android Settings, or uninstall MedGrade.</li>
+      <li><strong>Optional AI Scan Images:</strong> Processed ephemerally during the scan request and not retained by the developer.</li>
+      <li><strong>Support / Feedback Submissions:</strong> Retained only as long as needed to resolve your report. You may request deletion of any email or feedback submission you sent by contacting us at the email below.</li>
+    </ul>
+
+    <h2>8. Children's Privacy</h2>
+    <p>MedGrade is designed for university-level medical students and is not directed to children under the age of 13. We do not knowingly collect personal information from children.</p>
+
+    <h2>9. Changes to This Privacy Policy</h2>
+    <p>We may update this Privacy Policy as MedGrade evolves. Any changes will be posted on this page with an updated effective date.</p>
+
+    <h2>10. Contact Us</h2>
+    <p>For any privacy questions or data deletion requests, contact the developer (<strong>Montasser Tabet</strong>) at: <a href="mailto:medgrade.support@gmail.com">medgrade.support@gmail.com</a></p>
+  </main>
+
+  <!-- FRENCH VERSION -->
+  <main id="content-fr" lang="fr" class="hidden">
+    <h1>Politique de confidentialité — MedGrade</h1>
+    <p class="meta">Date d'entrée en vigueur : 30 décembre 2026 · Développeur : Montasser Tabet</p>
+
+    <p>La présente Politique de confidentialité explique comment <strong>MedGrade</strong> (« l'Application »), développée et publiée par <strong>Montasser Tabet</strong>, traite les informations lorsque vous utilisez notre calculateur de moyennes de médecine, nos outils de prévision du Cursus et notre scanner de Corrigés Types.</p>
+
+    <h2>1. Données stockées localement sur votre appareil</h2>
+    <p>MedGrade ne nécessite ni compte utilisateur ni connexion. Toutes vos données académiques — y compris votre faculté sélectionnée, vos notes, statuts de modules, rattrapages, brouillons de Corrigé Type, exports PDF/Excel et préférences — sont stockées exclusivement en local sur votre appareil.</p>
+    <p>Lorsque vous exportez ou importez un fichier de sauvegarde, ce fichier reste entièrement sous votre contrôle sur votre appareil. Le développeur n'a aucun accès à vos notes ni à vos sauvegardes locales.</p>
+
+    <h2>2. Caméra, photos et scanner IA optionnel de Corrigé Type</h2>
+    <p>MedGrade propose une analyse hors ligne ainsi qu'une analyse cloud optionnelle assistée par IA pour les grilles de réponses et les Corrigés Types officiels :</p>
+    <ul>
+      <li><strong>Analyse hors ligne :</strong> La lecture optique (OMR) standard et l'analyse de tableaux s'exécutent entièrement sur votre appareil sans envoi d'images.</li>
+      <li><strong>Analyse IA cloud optionnelle :</strong> Uniquement lorsque vous lancez volontairement le scanner assisté par IA, l'image sélectionnée est transmise via HTTPS/TLS par notre passerelle Cloudflare Worker vers l'API Google Gemini dans le seul but d'extraire les réponses. Les images sont traitées de manière éphémère et ne sont pas conservées sur les serveurs du développeur.</li>
+    </ul>
+    <p>Les autorisations d'accès à la caméra ou à la galerie sont demandées uniquement lorsque vous démarrez un scan ou importez une image.</p>
+
+    <h2>3. Bibliothèque officielle en ligne des Corrigés Types</h2>
+    <p>Lorsque vous consultez ou actualisez la bibliothèque officielle de Corrigés Types, l'Application effectue une requête HTTPS en lecture seule pour télécharger les fichiers publics hébergés sur GitHub Pages. Aucune donnée personnelle ni aucune note n'est transmise. Les journaux techniques standards (comme l'adresse IP) peuvent être traités par GitHub conformément à la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Déclaration de confidentialité de GitHub</a>.</p>
+
+    <h2>4. Publicité, gestion du consentement et synchronisation horaire (Services Google)</h2>
+    <p>MedGrade utilise <strong>Google Mobile Ads (AdMob)</strong> et le SDK <strong>Google User Messaging Platform (UMP)</strong> pour afficher des publicités (y compris des annonces avec récompense optionnelles) et gérer votre consentement lorsque la loi l'exige. Lorsque les publicités sont actives, Google et ses partenaires publicitaires peuvent collecter et partager automatiquement, via des connexions chiffrées TLS, les données suivantes à des fins de publicité, d'analyse et de prévention de la fraude :</p>
+    <ul>
+      <li><strong>Position approximative</strong> (estimée via l'adresse IP) ;</li>
+      <li><strong>Interactions avec l'application</strong> (ouvertures, clics et vues publicitaires) ;</li>
+      <li><strong>Diagnostics</strong> (rapports de plantage, temps de lancement et performances du SDK) ;</li>
+      <li><strong>Identifiants d'appareil</strong> (Identifiant publicitaire Android et App Set ID).</li>
+    </ul>
+    <p>MedGrade utilise également <strong>Google Play Services TrustedTime</strong> afin de synchroniser l'heure réseau pour les déblocages temporaires par annonce avec récompense. Ce service communique via HTTPS et ne stocke aucune donnée académique.</p>
+    <p>Vous pouvez gérer ou désactiver la personnalisation des annonces à tout moment dans les paramètres Android (<strong>Paramètres → Google → Annonces</strong>). Pour en savoir plus, consultez <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Comment Google utilise les informations des sites ou applications qui utilisent nos services</a>.</p>
+
+    <h2>5. Retours et signalement de bugs (facultatif)</h2>
+    <p>Si vous choisissez d'ouvrir « Envoyer un retour / Signaler un bug » dans les Paramètres, un formulaire Google Forms facultatif s'ouvre avec des informations techniques pré-remplies (version de l'application, version Android/API, modèle de l'appareil et année d'étude). L'envoi de ce formulaire — ainsi que toute adresse e-mail, identifiant Telegram ou capture d'écran — est entièrement volontaire et soumis à la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politique de confidentialité de Google</a>.</p>
+
+    <h2>6. Sécurité des données</h2>
+    <p>Toutes les données transmises hors de votre appareil sont chiffrées en transit via HTTPS / Transport Layer Security (TLS). Vos données scolaires restent stockées dans l'espace privé de l'application sur votre appareil.</p>
+
+    <h2>7. Conservation et suppression des données</h2>
+    <ul>
+      <li><strong>Données locales :</strong> Conservées sur votre appareil jusqu'à ce que vous réinitialisiez l'application dans les Paramètres, effaciez les données de l'application dans les paramètres Android ou désinstalliez MedGrade.</li>
+      <li><strong>Images du scanner IA optionnel :</strong> Traitées de manière éphémère le temps de l'analyse et non conservées par le développeur.</li>
+      <li><strong>E-mails de support / retours :</strong> Conservés uniquement le temps nécessaire au traitement de votre demande. Vous pouvez demander leur suppression à tout moment par e-mail à l'adresse ci-dessous.</li>
+    </ul>
+
+    <h2>8. Confidentialité des enfants</h2>
+    <p>MedGrade s'adresse aux étudiants universitaires en médecine et ne vise pas les enfants de moins de 13 ans. Nous ne collectons pas sciemment de données personnelles concernant des enfants.</p>
+
+    <h2>9. Modifications de cette politique</h2>
+    <p>Cette Politique de confidentialité peut être mise à jour lors de l'ajout de nouvelles fonctionnalités. Toute modification sera publiée sur cette page avec une nouvelle date d'entrée en vigueur.</p>
+
+    <h2>10. Contact</h2>
+    <p>Pour toute question relative à la confidentialité ou demande de suppression de données, contactez le développeur (<strong>Montasser Tabet</strong>) à l'adresse : <a href="mailto:medgrade.support@gmail.com">medgrade.support@gmail.com</a></p>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
+      document.getElementById('content-fr').classList.toggle('hidden', lang !== 'fr');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+      document.documentElement.lang = lang;
+    }
+  </script>
 </body>
 </html>
