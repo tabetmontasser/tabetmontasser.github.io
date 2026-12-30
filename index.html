@@ -10,11 +10,39 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       max-width: 680px;
       margin: 0 auto;
-      padding: 48px 20px 32px;
+      padding: 28px 20px 32px;
       line-height: 1.65;
       color: #1f2937;
       background: #ffffff;
     }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .brand { font-weight: 700; font-size: 1rem; color: #0f172a; }
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      background: #f3f4f6;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #4b5563;
+      cursor: pointer;
+    }
+    .lang-switch button.active { background: #0d47a1; color: #ffffff; }
     h1 { font-size: 1.8rem; color: #0f172a; margin: 0 0 10px; }
     p { color: #4b5563; font-size: 1rem; margin: 0 0 24px; }
     .links { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -28,10 +56,7 @@
       background: #0d47a1;
       color: #ffffff;
     }
-    a.btn.secondary {
-      background: #f3f4f6;
-      color: #1f2937;
-    }
+    a.btn.secondary { background: #f3f4f6; color: #1f2937; }
     footer {
       margin-top: 56px;
       padding-top: 16px;
@@ -39,17 +64,12 @@
       font-size: 0.88rem;
       color: #6b7280;
     }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <h1>MedGrade</h1>
-  <p>Medical school grade calculator, Cursus forecaster, and official Answers Keys tool for the 1st year to the internship .</p>
-  <div class="links">
-    <a class="btn" href="/privacy-policy.html">Privacy Policy</a>
-    <a class="btn secondary" href="mailto:medgrade.support@gmail.com">Support</a>
-  </div>
-  <footer>
-    © 2026 MedGrade · Developed by Montasser Tabet
-  </footer>
-</body>
-</html>
+  <div class="topbar">
+    <div class="brand">MedGrade</div>
+    <div class="lang-switch" role="group" aria-label="Language selector">
+      <button id="btn-en" class="active" type="button" onclick="setLang('en')">English</button>
+      <button id="btn
