@@ -15,6 +15,11 @@
       color: #1f2937;
       background: #ffffff;
     }
+    .lang-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -37,20 +42,23 @@
       padding: 4px;
       border-radius: 10px;
     }
-    .lang-switch button {
-      border: none;
-      background: transparent;
+    .lang-switch label {
       padding: 6px 12px;
       border-radius: 7px;
       font-size: 0.88rem;
       font-weight: 600;
       color: #4b5563;
       cursor: pointer;
+      user-select: none;
     }
-    .lang-switch button.active {
+    #lang-en:checked ~ .topbar label[for="lang-en"],
+    #lang-fr:checked ~ .topbar label[for="lang-fr"] {
       background: #0d47a1;
       color: #ffffff;
     }
+    #content-en, #content-fr { display: none; }
+    #lang-en:checked ~ #content-en,
+    #lang-fr:checked ~ #content-fr { display: block; }
     h1 { font-size: 1.6rem; color: #111827; margin: 0 0 6px; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 1.12rem; color: #111827; }
     p, li { font-size: 0.96rem; }
@@ -71,15 +79,17 @@
       font-size: 0.88rem;
       color: #6b7280;
     }
-    .hidden { display: none; }
   </style>
 </head>
 <body>
+  <input class="lang-radio" type="radio" name="lang" id="lang-en" checked>
+  <input class="lang-radio" type="radio" name="lang" id="lang-fr">
+
   <div class="topbar">
     <div class="brand">MedGrade</div>
     <div class="lang-switch" role="group" aria-label="Language selector">
-      <button id="btn-en" class="active" type="button" onclick="setLang('en')">English</button>
-      <button id="btn-fr" type="button" onclick="setLang('fr')">Français</button>
+      <label for="lang-en">English</label>
+      <label for="lang-fr">Français</label>
     </div>
   </div>
 
@@ -144,7 +154,7 @@
   </main>
 
   <!-- FRENCH VERSION -->
-  <main id="content-fr" lang="fr" class="hidden">
+  <main id="content-fr" lang="fr">
     <h1>Politique de confidentialité — MedGrade</h1>
     <p class="meta">Date d'entrée en vigueur : 30 décembre 2026</p>
 
@@ -202,9 +212,5 @@
       © 2026 MedGrade · Développé par Montasser Tabet
     </footer>
   </main>
-
-  <script>
-    function setLang(lang) {
-      document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
-      document.getElementById('content-fr').classList.toggle('hidden', lang !== 'fr');
-      document.getElementById('btn-en').classList.toggle
+</body>
+</html>
